@@ -1,43 +1,15 @@
-# 云笺 · 云端笔记
+# 云笺 · 静态笔记本
 
-一个简洁的中文云端笔记应用，使用邮箱和密码登录，笔记存储在 Supabase Postgres 中。已配置 Row Level Security（RLS）：每个账号只能读取、创建、修改和删除自己的笔记。
+这是一个无需服务器、数据库或 Node.js 的静态网页笔记本。输入访问密码后即可进入；笔记会自动保存在当前浏览器的本地存储中。
 
-## 功能
+## 使用
 
-- 邮箱注册、登录和退出
-- 云端笔记的创建、编辑、保存和删除
-- 按标题与内容搜索
-- 响应式布局
-- 数据库 RLS 按用户隔离笔记
+- **直接打开：** 下载仓库后，双击 `index.html`，用浏览器打开即可。
+- **发布到 GitHub Pages：** 在仓库打开 **Settings → Pages**，选择从 `main` 分支的根目录部署并保存。等待发布完成后，使用页面显示的网址访问。
+- 输入密码后会自动进入网站。笔记会在编辑时自动保存，也可以手动点“保存”、导出为文本或删除。
 
-## 启动前配置
+## 请注意
 
-1. 创建一个 [Supabase](https://supabase.com/) 项目。
-2. 打开 Supabase 项目的 **SQL Editor**，运行 [`supabase/schema.sql`](supabase/schema.sql)。这会创建笔记表和用户隔离策略。
-3. 在项目设置中找到 Project URL 和 anon/public key。复制环境变量模板：
+这是纯前端静态网页，密码验证在浏览器中进行，密码也包含在网页代码中；它只能作为简单的访问提示，不能作为真正的安全保护。任何能查看网页源代码的人都可以绕过密码，因此不要在这里保存敏感或私密资料。
 
-   ```bash
-   cp .env.example .env.local
-   ```
-
-   在 `.env.local` 中填入对应值：
-
-   ```env
-   VITE_SUPABASE_URL=https://your-project.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-   ```
-
-4. 安装依赖并启动：
-
-   ```bash
-   npm install
-   npm run dev
-   ```
-
-## 注册与访问控制
-
-首次打开应用后创建账号。之后用该邮箱和密码登录；Supabase Auth 负责验证身份，数据库 RLS 保证用户只能访问自己的笔记。若启用了邮箱验证，请先完成邮件验证再登录。
-
-如果你只想让自己注册，请在 Supabase **Authentication → Settings** 中关闭公开注册，之后由管理员在 Supabase 中创建用户。不要把 Supabase `service_role` key 放进浏览器代码、环境变量前缀 `VITE_` 下或公开仓库。
-
-> 当前实现为服务端托管的云端数据，并通过 RLS 做账号级访问控制；它不是端到端加密，Supabase 项目管理员仍有权访问数据库内容。请勿存放高敏感信息。
+笔记保存在**当前浏览器、当前设备**的本地存储中，不会同步到云端。清除浏览器数据、更换浏览器或设备可能导致笔记丢失；重要内容请定期使用“导出”备份。
